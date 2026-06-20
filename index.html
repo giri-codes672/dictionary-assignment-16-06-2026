@@ -1,0 +1,30 @@
+dict_user_profiles={
+    101:"madhu",
+    102:"giri",
+    103:"sai", 
+    104:"siva",
+}
+#add new user profile
+dict_user_profiles.update({105:"suresh"})
+print(dict_user_profiles)
+def search_user_profile(user_id):   
+    if user_id in dict_user_profiles:
+        return dict_user_profiles[user_id]
+    else:
+        return "user profile not found"
+print(search_user_profile(101))
+def delete_user_profile(user_id):
+    if user_id in dict_user_profiles:
+        del dict_user_profiles[user_id]
+        return dict_user_profiles
+    else:
+        return "user profile not found"
+print(delete_user_profile(101))
+#Implement a function to add a new user profile to the dictionary, taking user ID and name as input parameters
+def add_user_profile(user_id, name):
+    if user_id not in dict_user_profiles:
+        dict_user_profiles[user_id] = name
+        return dict_user_profiles
+    else:
+        return "user profile already exists"
+print(add_user_profile(106, "ramesh"))
